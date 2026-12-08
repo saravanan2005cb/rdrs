@@ -1,0 +1,33 @@
+app:
+  name: "Ransomware Detection and Response System (RDRS)"
+  simulation_mode: true
+
+watch:
+  directories:
+    - "./data/sandbox"
+  sample_bytes: 65536
+  window_seconds: 60
+
+thresholds:
+  files_modified_per_min: 20
+  renames_per_min: 15
+  extension_changes_per_min: 15
+  high_entropy_min: 7.2
+  suspicious_cpu_percent: 75.0
+
+scoring:
+  weights:
+    rapid_encryption: 40
+    mass_rename: 30
+    high_entropy: 25
+    cpu_spike: 15
+    unknown_program: 10
+  levels:
+    normal_max: 40
+    warning_max: 70
+
+paths:
+  db_path: "./data/rdrs.db"
+  quarantine_dir: "./data/quarantine"
+  reports_dir: "./data/reports"
+  logs_dir: "./logs"
